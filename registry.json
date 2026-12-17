@@ -1,0 +1,14 @@
+{
+  "name": "作品广场",
+  "nameEn": "Open Portfolios",
+  "home": "https://themajunjian.github.io/portfolio-gallery/",
+  "liveOwner": "themajunjian",
+  "submissionUrl": "https://github.com/TheMaJunjian/portfolio-gallery/issues/new",
+  "sources": [
+    {
+      "github": "TheMaJunjian/TheMaJunjian.github.io",
+      "ref": "main",
+      "path": "portfolio.json"
+    }
+  ]
+}
