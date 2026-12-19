@@ -63,6 +63,7 @@ export function makeView(data, state) {
     return `<a href="#main" class="skip">${t('跳到正文','Skip to content')}</a><header class="wrap mast">
       <a class="brand" href="#home">${brand}</a>
       <nav aria-label="${t('主导航','Main')}">
+      ${gallery?'<a class="requests-tab" href="./commissions/?lang='+state.lang+'">'+t('委托大厅','Requests')+'</a>':''}
       ${gallery?
       `<a class="saved-tab" href="#saved" aria-label="${t('我的收藏','Saved projects')}">${icon('save',17)}<span>${t('收藏','Saved')}</span><small id="favCount">${state.saved.length||''}</small></a>`:
       `<a href="${workLink}" class="worknav">${t('作品集','Works')}</a><a href="#about">${t('关于我','About')}</a>`}

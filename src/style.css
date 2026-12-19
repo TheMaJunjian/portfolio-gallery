@@ -269,3 +269,14 @@ body:has(dialog[open]){overflow:hidden}
 .intake .prompt{font-size:.94rem;line-height:1.7}
 @media(max-width:550px){.who .row .button{font-size:.88rem;padding:10px 14px;margin-top:11px}}
 @media(max-width:360px){.who .row{gap:0 12px}}
+.gallery .requests-tab{display:inline-flex;align-items:center;min-height:38px;white-space:nowrap}
+@media(max-width:580px){
+ .gallery .mast{padding-block:14px 10px;display:grid;grid-template-columns:1fr auto auto;gap:5px 15px}
+ .gallery .mast .brand{grid-column:1/3}
+ .gallery .mast nav{display:contents}
+ .gallery .mast .lang{grid-area:1/3;justify-self:end;min-height:36px}
+ .gallery .mast .requests-tab{grid-area:2/1;justify-self:start}
+ .gallery .mast .saved-tab{grid-area:2/2;gap:6px;min-height:38px}
+ .gallery .mast .saved-tab span{display:inline}
+ .gallery .mast .join{grid-area:2/3;justify-self:end}
+}

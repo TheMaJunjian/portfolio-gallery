@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {cleanPortfolio,cleanSource} from '../src/check.mjs'
 import {makeView} from '../src/view.mjs'
@@ -74,6 +75,18 @@ test('用本地模拟响应验证第二个 GitHub 来源、更新、重名和同
  const result=run()
  assert.equal(result.status,0,result.stderr)
  const output=()=>readFile(join(base,'dist/index.html'),'utf8')
+ const board=file=>readFile(join(base,'dist','commissions',file),'utf8')
+ const contract=JSON.parse(await board('commissions.json'))
+ const sha=text=>createHash('sha256').update(text).digest('hex')
+ assert.equal(sha(await board('commission-core.js')),contract.coreSha256)
+ assert.equal(sha(await board('list-commissions.mjs')),contract.tool.sha256)
+ assert.ok((await board('list-commissions.mjs.sha256')).startsWith(contract.tool.sha256+'  '))
+ assert.ok((await board('ai.txt')).includes(contract.repository))
+ assert.match(await board('hall.js'),/from '\.\/commission-core\.js'/)
+ assert.match(await board('index.html'),/connect-src https:\/\/api\.github\.com;/)
+ const tool=spawnSync(process.execPath,['dist/commissions/list-commissions.mjs','--help'],{cwd:base,encoding:'utf8'})
+ assert.equal(tool.status,0,tool.stderr)
+ assert.match(tool.stdout,/general\|creative/)
  assert.match(await output(),/测试乙/)
  assert.match(await output(),/data:image\/png;base64/)
  const embedded=JSON.parse((await output()).match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1])

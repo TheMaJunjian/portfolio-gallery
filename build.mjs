@@ -1,6 +1,8 @@
 import {readFile, writeFile, mkdir, realpath} from 'node:fs/promises'
 import {dirname, extname, resolve, sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import {protocol} from './src/commission-core.mjs'
 import {cleanPortfolio, cleanSource} from './src/check.mjs'
 import {makeView} from './src/view.mjs'
 
@@ -125,3 +127,21 @@ await mkdir(dist,{recursive:true})
 await writeFile(resolve(dist,'preview.jpg'),await readFile(resolve(root,'preview.jpg')))
 await writeFile(resolve(dist,'index.html'),html)
 console.log(bundles.length+' portfolios, '+bundles.reduce((sum,b)=>sum+b.m.projects.length,0)+' projects')
+
+// Publish the request board separately. Browsing portfolios never loads GitHub Issues.
+const requests=resolve(dist,'commissions')
+await mkdir(requests,{recursive:true})
+const core=await read('src/commission-core.mjs')
+const cli=core+'\n'+await read('src/commissions/list.mjs')
+const checksum=text=>createHash('sha256').update(text).digest('hex')
+const contract={
+  ...protocol,coreSha256:checksum(core),
+  tool:{url:protocol.home+'list-commissions.mjs',sha256:checksum(cli),node:20},
+}
+for (const file of ['index.html','hall.js','hall.css','mark.svg','ai.txt']) {
+  await writeFile(resolve(requests,file),await read('src/commissions/'+file))
+}
+await writeFile(resolve(requests,'commission-core.js'),core)
+await writeFile(resolve(requests,'commissions.json'),JSON.stringify(contract,null,2)+'\n')
+await writeFile(resolve(requests,'list-commissions.mjs'),cli)
+await writeFile(resolve(requests,'list-commissions.mjs.sha256'),contract.tool.sha256+'  list-commissions.mjs\n')
